@@ -1,1 +1,817 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#79b52b">
+<title>SAIL SOLAR PV</title>
+
+<style>
+:root {
+  --green:#79b52b;
+  --dark:#397b2e;
+  --light:#e0f3e8;
+  --pale:#f1faf4;
+  --white:#fff;
+  --text:#252b27;
+  --muted:#777;
+}
+
+* {
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+body {
+  font-family:Arial,sans-serif;
+  background:#f7f9f7;
+  color:var(--text);
+  padding-bottom:85px;
+}
+
+header {
+  background:white;
+  padding:17px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  box-shadow:0 2px 8px #0000000c;
+  position:sticky;
+  top:0;
+  z-index:10;
+}
+
+.brand {
+  color:var(--dark);
+  font-size:21px;
+  font-weight:800;
+}
+
+.header-icon {
+  font-size:23px;
+  color:var(--green);
+  cursor:pointer;
+}
+
+.page {
+  display:none;
+  padding:15px;
+}
+
+.page.active {
+  display:block;
+}
+
+.welcome {
+  background:linear-gradient(120deg,#79b52b,#397b2e);
+  color:white;
+  padding:22px;
+  border-radius:16px;
+  margin-bottom:18px;
+}
+
+.welcome h2 {
+  margin-bottom:8px;
+  font-size:21px;
+}
+
+.welcome p {
+  font-size:13px;
+  opacity:.95;
+}
+
+.section-title {
+  font-size:18px;
+  font-weight:700;
+  margin:18px 0 13px;
+}
+
+.quick-actions {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:12px;
+}
+
+.action {
+  background:white;
+  border-radius:13px;
+  padding:17px 12px;
+  text-align:center;
+  box-shadow:0 2px 8px #0000000a;
+  cursor:pointer;
+}
+
+.action span {
+  font-size:26px;
+  display:block;
+  margin-bottom:7px;
+}
+
+.action strong {
+  font-size:14px;
+}
+
+.tabs {
+  display:flex;
+  gap:10px;
+  overflow-x:auto;
+  padding:4px 0 15px;
+  scrollbar-width:none;
+}
+
+.tabs::-webkit-scrollbar {
+  display:none;
+}
+
+.tab {
+  border:2px solid #b5cb8d;
+  background:white;
+  color:#78934b;
+  border-radius:30px;
+  padding:10px 23px;
+  white-space:nowrap;
+  font-size:14px;
+  cursor:pointer;
+}
+
+.tab.active {
+  background:var(--green);
+  color:white;
+  border-color:var(--green);
+}
+
+.product-card {
+  background:#dff2e7;
+  border-radius:13px;
+  padding:13px;
+  margin-bottom:17px;
+  position:relative;
+  overflow:hidden;
+}
+
+.popular {
+  position:absolute;
+  left:0;
+  top:0;
+  background:var(--green);
+  color:white;
+  padding:7px 19px;
+  border-radius:0 0 12px 0;
+  font-size:13px;
+  z-index:2;
+}
+
+.product-top {
+  display:grid;
+  grid-template-columns:30% 1fr;
+  gap:13px;
+  align-items:center;
+}
+
+.product-image {
+  width:100%;
+  height:130px;
+  object-fit:cover;
+  border-radius:9px;
+  background:#c9e5d4;
+}
+
+.product-info {
+  min-width:0;
+}
+
+.product-labels {
+  display:flex;
+  justify-content:space-between;
+  gap:7px;
+  margin-bottom:16px;
+}
+
+.product-name {
+  background:var(--green);
+  color:white;
+  padding:9px 13px;
+  border-radius:7px 25px 0 7px;
+  font-weight:bold;
+  flex:1;
+}
+
+.return-rate {
+  background:var(--green);
+  color:white;
+  padding:9px;
+  border-radius:25px 7px 7px 0;
+  white-space:nowrap;
+  font-size:13px;
+}
+
+.info-line {
+  display:flex;
+  justify-content:space-between;
+  gap:8px;
+  margin:14px 0;
+  font-size:14px;
+}
+
+.info-line strong {
+  text-align:right;
+}
+
+.income-boxes {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+  margin-top:12px;
+}
+
+.income-box {
+  background:white;
+  border-radius:12px;
+  padding:15px 7px;
+  text-align:center;
+}
+
+.income-box .heading {
+  font-size:12px;
+  margin-bottom:9px;
+  font-weight:bold;
+}
+
+.income-box .amount {
+  font-size:16px;
+  font-weight:bold;
+}
+
+.buy-btn {
+  display:block;
+  width:100%;
+  border:0;
+  background:var(--green);
+  color:white;
+  padding:13px;
+  margin-top:12px;
+  border-radius:9px;
+  font-size:15px;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+.buy-btn:active {
+  background:var(--dark);
+}
+
+.balance-card {
+  background:linear-gradient(120deg,#79b52b,#397b2e);
+  color:white;
+  border-radius:15px;
+  padding:24px;
+  margin-bottom:17px;
+}
+
+.balance-card small {
+  opacity:.9;
+}
+
+.balance-card h1 {
+  font-size:28px;
+  margin-top:12px;
+}
+
+.wallet-actions {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+}
+
+.wallet-actions button {
+  border:0;
+  padding:15px;
+  border-radius:10px;
+  background:var(--green);
+  color:white;
+  font-weight:bold;
+  font-size:14px;
+  cursor:pointer;
+}
+
+.panel {
+  background:white;
+  border-radius:13px;
+  padding:17px;
+  margin-bottom:13px;
+  box-shadow:0 2px 8px #00000008;
+}
+
+.panel h3 {
+  margin-bottom:13px;
+}
+
+input,select {
+  width:100%;
+  padding:13px;
+  margin:8px 0;
+  border:1px solid #ddd;
+  border-radius:9px;
+  font-size:15px;
+  background:white;
+}
+
+.form-btn {
+  background:var(--green);
+  color:white;
+  border:0;
+  padding:13px;
+  border-radius:9px;
+  width:100%;
+  margin-top:8px;
+  font-size:15px;
+  font-weight:bold;
+}
+
+.menu-list {
+  background:white;
+  border-radius:13px;
+  overflow:hidden;
+}
+
+.menu-item {
+  padding:17px;
+  border-bottom:1px solid #eee;
+  cursor:pointer;
+  display:flex;
+  justify-content:space-between;
+}
+
+.empty {
+  background:white;
+  padding:35px 15px;
+  text-align:center;
+  border-radius:13px;
+  color:var(--muted);
+}
+
+.bottom-nav {
+  position:fixed;
+  bottom:0;
+  left:0;
+  right:0;
+  height:75px;
+  background:white;
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  box-shadow:0 -2px 10px #00000012;
+  z-index:100;
+  padding-bottom:env(safe-area-inset-bottom);
+}
+
+.nav-item {
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  gap:4px;
+  color:#999;
+  font-size:12px;
+  cursor:pointer;
+}
+
+.nav-item .nav-icon {
+  font-size:25px;
+}
+
+.nav-item.active {
+  color:var(--green);
+  font-weight:bold;
+}
+
+.support {
+  position:fixed;
+  right:13px;
+  bottom:92px;
+  background:var(--green);
+  color:white;
+  width:51px;
+  height:51px;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:24px;
+  box-shadow:0 3px 10px #0003;
+  z-index:50;
+  text-decoration:none;
+}
+
+@media(min-width:650px) {
+  .page {
+    max-width:650px;
+    margin:auto;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="brand">☀ SAIL SOLAR PV</div>
+  <div class="header-icon" onclick="showPage('my')">♙</div>
+</header>
+
+<!-- HOME -->
+<section class="page active" id="home">
+
+  <div class="welcome">
+    <h2>Welcome to SAIL SOLAR PV</h2>
+    <p>Powering a brighter and cleaner future.</p>
+  </div>
+
+  <div class="section-title">Quick Actions</div>
+
+  <div class="quick-actions">
+    <div class="action" onclick="showPage('wallet')">
+      <span>💰</span>
+      <strong>Add Funds</strong>
+    </div>
+    <div class="action" onclick="showPage('wallet')">
+      <span>💸</span>
+      <strong>Cash Out</strong>
+    </div>
+    <div class="action" onclick="showPage('product')">
+      <span>☀️</span>
+      <strong>View Products</strong>
+    </div>
+    <div class="action" onclick="showPage('my')">
+      <span>👤</span>
+      <strong>My Profile</strong>
+    </div>
+  </div>
+
+  <div class="section-title">Explore Solar Series</div>
+  <div class="quick-actions">
+    <div class="action" onclick="filterSeries('K-Series')">
+      <span>⚡</span>
+      <strong>K-Series</strong>
+    </div>
+    <div class="action" onclick="filterSeries('G-Series')">
+      <span>☀️</span>
+      <strong>G-Series</strong>
+    </div>
+    <div class="action" onclick="filterSeries('PV-Series')">
+      <span>🔋</span>
+      <strong>PV-Series</strong>
+    </div>
+    <div class="action" onclick="filterSeries('T-Series')">
+      <span>🌱</span>
+      <strong>T-Series</strong>
+    </div>
+  </div>
+
+</section>
+
+<!-- PRODUCT -->
+<section class="page" id="product">
+
+  <div class="section-title">Solar Products</div>
+
+  <div class="tabs" id="categoryTabs">
+    <button class="tab active" onclick="filterSeries('All',this)">All</button>
+    <button class="tab" onclick="filterSeries('A-Series',this)">A-Series</button>
+    <button class="tab" onclick="filterSeries('K-Series',this)">K-Series</button>
+    <button class="tab" onclick="filterSeries('G-Series',this)">G-Series</button>
+    <button class="tab" onclick="filterSeries('PV-Series',this)">PV-Series</button>
+    <button class="tab" onclick="filterSeries('T-Series',this)">T-Series</button>
+  </div>
+
+  <div id="productList"></div>
+
+</section>
+
+<!-- MESSAGE -->
+<section class="page" id="message">
+  <div class="section-title">Messages</div>
+  <div class="panel">
+    <h3>SAIL SOLAR Support</h3>
+    <p>Welcome to SAIL SOLAR PV customer support.</p>
+    <p style="margin-top:12px;color:#777">
+      Contact our support team for assistance with your account.
+    </p>
+  </div>
+</section>
+
+<!-- WALLET -->
+<section class="page" id="wallet">
+
+  <div class="section-title">My Wallet</div>
+
+  <div class="balance-card">
+    <small>Available Balance</small>
+    <h1>UGX <span id="balance">0</span></h1>
+  </div>
+
+  <div class="wallet-actions">
+    <button onclick="showWalletForm('deposit')">＋ Add Funds</button>
+    <button onclick="showWalletForm('withdraw')">↓ Cash Out</button>
+  </div>
+
+  <div class="section-title">Wallet Transactions</div>
+  <div class="panel">
+    <p style="color:#777">Your transaction history will appear here.</p>
+  </div>
+
+  <div id="walletForm"></div>
+
+</section>
+
+<!-- MY PROFILE -->
+<section class="page" id="my">
+
+  <div class="section-title">My Profile</div>
+
+  <div class="panel" style="text-align:center">
+    <div style="font-size:50px">👤</div>
+    <h3>My Account</h3>
+    <p style="color:#777">SAIL SOLAR PV Member</p>
+  </div>
+
+  <div class="menu-list">
+    <div class="menu-item">My Information <span>›</span></div>
+    <div class="menu-item" onclick="showPage('wallet')">My Wallet <span>›</span></div>
+    <div class="menu-item" onclick="showPage('product')">My Products <span>›</span></div>
+    <div class="menu-item" onclick="showPage('message')">Customer Support <span>›</span></div>
+    <div class="menu-item">Settings <span>›</span></div>
+  </div>
+
+</section>
+
+<!-- FIXED BOTTOM NAVIGATION -->
+<nav class="bottom-nav">
+
+  <div class="nav-item active" onclick="showPage('home',this)">
+    <span class="nav-icon">⌂</span>
+    <span>Home</span>
+  </div>
+
+  <div class="nav-item" onclick="showPage('product',this)">
+    <span class="nav-icon">⬡</span>
+    <span>Product</span>
+  </div>
+
+  <div class="nav-item" onclick="showPage('message',this)">
+    <span class="nav-icon">☏</span>
+    <span>Message</span>
+  </div>
+
+  <div class="nav-item" onclick="showPage('wallet',this)">
+    <span class="nav-icon">▣</span>
+    <span>Wallet</span>
+  </div>
+
+  <div class="nav-item" onclick="showPage('my',this)">
+    <span class="nav-icon">♙</span>
+    <span>My</span>
+  </div>
+
+</nav>
+
+<a class="support" href="#message" onclick="showPage('message')">♧</a>
+
+<script>
+
+// PRODUCT CATALOG
+// Replace or extend these entries with your confirmed product list.
+
+const products = [
+  {
+    id:1, name:"K-Series", package:"K-1",
+    category:"K-Series",
+    price:20000, days:7,
+    daily:3417.15, total:23920.05,
+    rate:"119.6%", popular:false
+  },
+  {
+    id:2, name:"K-6", package:"K-6",
+    category:"K-Series",
+    price:60000, days:15,
+    daily:5920, total:88800,
+    rate:"148.0%", popular:true
+  },
+  {
+    id:3, name:"K-18", package:"K-18",
+    category:"K-Series",
+    price:180000, days:30,
+    daily:12480, total:374400,
+    rate:"208.0%", popular:true
+  },
+  {
+    id:4, name:"K-56", package:"K-56",
+    category:"K-Series",
+    price:560000, days:60,
+    daily:31733.33, total:1904000,
+    rate:"340.0%", popular:true
+  }
+];
+
+const solarImage =
+"https://images.unsplash.com/photo-1509391366360-2e959784a276?w=600";
+
+function money(amount) {
+  return Number(amount).toLocaleString("en-US", {
+    minimumFractionDigits:2,
+    maximumFractionDigits:2
+  });
+}
+
+function renderProducts(category="All") {
+
+  const list = document.getElementById("productList");
+
+  const filtered = products.filter(p =>
+    category === "All" || p.category === category
+  );
+
+  if (!filtered.length) {
+    list.innerHTML = `
+      <div class="empty">
+        <div style="font-size:35px">☀️</div>
+        <h3>No products available</h3>
+        <p>Products in this series will appear here.</p>
+      </div>`;
+    return;
+  }
+
+  list.innerHTML = filtered.map(p => `
+    <div class="product-card">
+
+      ${p.popular ?
+        '<div class="popular">Popular</div>' : ''}
+
+      <div class="product-top">
+
+        <img class="product-image"
+          src="${solarImage}"
+          alt="Solar energy product">
+
+        <div class="product-info">
+
+          <div class="product-labels">
+            <div class="product-name">${p.name}</div>
+            <div class="return-rate">${p.rate}</div>
+          </div>
+
+          <div class="info-line">
+            <span>PRICE</span>
+            <strong>${money(p.price)} <small>UGX</small></strong>
+          </div>
+
+          <div class="info-line">
+            <span>CYCLES</span>
+            <strong>${p.days} Days</strong>
+          </div>
+
+        </div>
+
+      </div>
+
+      <div class="income-boxes">
+
+        <div class="income-box">
+          <div class="heading">▶ DAY INCOME</div>
+          <div class="amount">${money(p.daily)}
+            <small>UGX</small>
+          </div>
+        </div>
+
+        <div class="income-box">
+          <div class="heading">▶ TOTAL INCOME</div>
+          <div class="amount">${money(p.total)}
+            <small>UGX</small>
+          </div>
+        </div>
+
+      </div>
+
+      <button class="buy-btn"
+        onclick="selectProduct(${p.id})">
+        View Product
+      </button>
+
+    </div>
+  `).join("");
+}
+
+function filterSeries(category, button) {
+
+  showPage("product");
+
+  document.querySelectorAll(".tab").forEach(tab => {
+    tab.classList.remove("active");
+  });
+
+  if (button) {
+    button.classList.add("active");
+  } else {
+    document.querySelectorAll(".tab").forEach(tab => {
+      if (tab.textContent === category ||
+          (category === "All" && tab.textContent === "All")) {
+        tab.classList.add("active");
+      }
+    });
+  }
+
+  renderProducts(category);
+}
+
+function showPage(page, navButton) {
+
+  document.querySelectorAll(".page").forEach(section => {
+    section.classList.remove("active");
+  });
+
+  document.getElementById(page).classList.add("active");
+
+  document.querySelectorAll(".nav-item").forEach(item => {
+    item.classList.remove("active");
+  });
+
+  if (navButton) {
+    navButton.classList.add("active");
+  } else {
+    const pages = ["home","product","message","wallet","my"];
+    const index = pages.indexOf(page);
+    document.querySelectorAll(".nav-item")[index]
+      ?.classList.add("active");
+  }
+
+  window.scrollTo(0,0);
+}
+
+function selectProduct(id) {
+
+  const p = products.find(item => item.id === id);
+
+  alert(
+    "Product: " + p.name +
+    "\nPrice: UGX " + money(p.price) +
+    "\nDuration: " + p.days + " Days" +
+    "\nDaily income: UGX " + money(p.daily) +
+    "\nTotal income: UGX " + money(p.total) +
+    "\n\nConnect the purchase system before accepting payments."
+  );
+}
+
+function showWalletForm(type) {
+
+  const form = document.getElementById("walletForm");
+
+  if (type === "deposit") {
+
+    form.innerHTML = `
+      <div class="panel">
+        <h3>Add Funds</h3>
+        <input type="number" placeholder="Enter amount in UGX">
+        <select>
+          <option value="">Select payment method</option>
+          <option>MTN Mobile Money</option>
+          <option>Airtel Money</option>
+          <option>USDT</option>
+        </select>
+        <button class="form-btn"
+          onclick="alert('Connect your deposit request backend first.')">
+          Continue
+        </button>
+      </div>`;
+
+  } else {
+
+    form.innerHTML = `
+      <div class="panel">
+        <h3>Cash Out</h3>
+        <input type="number" placeholder="Enter withdrawal amount">
+        <select>
+          <option value="">Select payment method</option>
+          <option>MTN Mobile Money</option>
+          <option>Airtel Money</option>
+        </select>
+        <input type="text" placeholder="Mobile money number">
+        <button class="form-btn"
+          onclick="alert('Connect your withdrawal request backend first.')">
+          Submit Withdrawal
+        </button>
+      </div>`;
+
+  }
+
+  form.scrollIntoView({behavior:"smooth"});
+}
+
+// INITIAL DISPLAY
+renderProducts();
+
+</script>
+
+</body>
+</html>
+
