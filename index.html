@@ -1,1 +1,842 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#168b3b">
+<title>SAIL SOLAR PV | Clean Energy</title>
 
+<style>
+:root {
+  --green:#168b3b;
+  --dark:#064b26;
+  --light:#eaf7e9;
+  --text:#183b28;
+  --muted:#66766b;
+  --border:#e5ece6;
+}
+
+* {
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+body {
+  font-family:Arial,sans-serif;
+  background:#f8faf8;
+  color:var(--text);
+  padding-bottom:85px;
+}
+
+button {cursor:pointer;font-family:inherit}
+
+header {
+  background:white;
+  padding:13px 4%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  position:sticky;
+  top:0;
+  z-index:20;
+  box-shadow:0 2px 10px #0000000c;
+}
+
+.logo {display:flex;align-items:center;gap:9px}
+.logo-icon {
+  background:var(--green);
+  color:white;
+  width:42px;height:42px;
+  border-radius:50%;
+  display:grid;place-items:center;
+  font-size:25px;
+}
+.logo h1 {font-size:20px;color:var(--dark);font-style:italic}
+.logo small {display:block;color:var(--green);font-size:10px}
+
+.header-actions {display:flex;gap:10px}
+.icon-btn,.menu-btn {
+  border:0;padding:10px;border-radius:9px;font-size:21px;
+}
+.icon-btn {background:white;color:var(--dark)}
+.menu-btn {background:var(--green);color:white}
+
+main {max-width:1200px;margin:auto;padding:16px 3%}
+
+.hero {
+  min-height:290px;
+  border-radius:17px;
+  display:flex;
+  align-items:center;
+  padding:30px;
+  background:
+  linear-gradient(90deg,#e5f7e7 0%,#e5f7e7ee 45%,transparent 100%),
+  url("https://images.unsplash.com/photo-1509391366360-2e959784c276?auto=format&fit=crop&w=1400&q=85");
+  background-size:cover;
+  background-position:center;
+}
+
+.hero-content {max-width:430px}
+.hero h2 {font-size:clamp(28px,5vw,45px);color:var(--dark);margin-bottom:12px}
+.hero p {line-height:1.6;margin-bottom:18px}
+
+.primary-btn {
+  background:var(--green);
+  color:white;
+  border:0;
+  border-radius:25px;
+  padding:12px 19px;
+  font-weight:bold;
+}
+
+.primary-btn:hover {background:var(--dark)}
+
+.section-title {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  background:var(--green);
+  color:white;
+  padding:14px 17px;
+  border-radius:12px;
+  margin:25px 0 15px;
+}
+
+.section-title h2 {font-size:19px}
+.text-btn {border:0;background:transparent;color:white;font-weight:bold}
+
+.series-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:15px;
+}
+
+.series-card {
+  background:white;
+  border:1px solid var(--border);
+  border-radius:14px;
+  overflow:hidden;
+  text-align:center;
+  box-shadow:0 3px 10px #00000009;
+}
+
+.series-card img {
+  width:100%;
+  height:190px;
+  object-fit:cover;
+  display:block;
+  background:var(--light);
+}
+
+.series-card h3 {color:var(--dark);font-size:21px;margin:13px 5px 7px}
+.series-card p {font-size:13px;color:var(--muted);padding:3px 8px}
+.series-card button {margin:12px 0 15px}
+
+.product-grid {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:14px;
+}
+
+.product-card {
+  background:white;
+  border:1px solid var(--border);
+  border-radius:13px;
+  overflow:hidden;
+}
+
+.product-card img {
+  width:100%;
+  height:190px;
+  object-fit:contain;
+  background:var(--light);
+  padding: 10px;
+}
+
+.product-info {padding:14px}
+.product-info h3 {color:var(--dark);font-size:17px;margin-bottom:7px}
+.product-info p {color:var(--muted);font-size:14px;line-height:1.5;margin-bottom:10px}
+.price {font-weight:bold;color:var(--green);margin-bottom:12px}
+
+.product-actions {display:flex;gap:8px;flex-wrap:wrap}
+.product-actions button {flex:1;min-width:90px}
+
+.secondary-btn {
+  background:var(--light);
+  color:var(--dark);
+  border:1px solid #d7ead8;
+  padding:11px;
+  border-radius:25px;
+  font-weight:bold;
+}
+
+.support {
+  margin-top:25px;
+  background:linear-gradient(100deg,#e7f8df,#f6fff1);
+  border:1px solid #d8edcf;
+  border-radius:15px;
+  padding:22px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+}
+
+.support h2 {color:var(--dark);margin-bottom:8px}
+.support p {color:var(--muted);font-size:14px;line-height:1.5}
+
+.bottom-nav {
+  position:fixed;
+  bottom:0;left:0;right:0;
+  z-index:30;
+  background:white;
+  border-top:1px solid var(--border);
+  display:flex;
+  justify-content:space-around;
+  padding:9px 3px;
+}
+
+.nav-item {
+  background:transparent;
+  border:0;
+  color:#555;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:4px;
+  font-size:12px;
+  min-width:55px;
+}
+
+.nav-item span {font-size:22px}
+.nav-item.active {color:var(--green);font-weight:bold}
+
+.page {display:none}
+.page.active {display:block}
+
+.modal {
+  display:none;
+  position:fixed;
+  inset:0;
+  background:#0009;
+  z-index:100;
+  align-items:center;
+  justify-content:center;
+  padding:15px;
+}
+
+.modal.show {display:flex}
+
+.modal-content {
+  background:white;
+  width:100%;
+  max-width:520px;
+  max-height:90vh;
+  overflow-y:auto;
+  border-radius:17px;
+  padding:20px;
+  position:relative;
+}
+
+.modal-content img {
+  width:100%;
+  height:210px;
+  object-fit:contain;
+  background:var(--light);
+  border-radius:10px;
+  margin-bottom:13px;
+}
+
+.close-btn {
+  position:absolute;
+  right:13px;top:12px;
+  border:0;background:white;
+  border-radius:50%;
+  width:35px;height:35px;
+  font-size:23px;
+  z-index:10;
+}
+
+.empty {
+  background:white;
+  padding:35px 15px;
+  text-align:center;
+  border-radius:12px;
+  color:var(--muted);
+}
+
+.search-box {
+  width:100%;
+  padding:13px;
+  border:1px solid var(--border);
+  border-radius:10px;
+  margin:12px 0;
+  font-size:15px;
+}
+
+.filter-row {
+  display:flex;
+  gap:8px;
+  overflow-x:auto;
+  padding:5px 0 12px;
+}
+
+.filter-btn {
+  white-space:nowrap;
+  padding:10px 17px;
+  border:1px solid #dce9de;
+  background:white;
+  border-radius:25px;
+  color:var(--dark);
+}
+
+.filter-btn.active {background:var(--green);color:white}
+
+.package-table {
+  width:100%;
+  border-collapse:collapse;
+  margin-top:14px;
+  font-size:13px;
+}
+
+.package-table th,.package-table td {
+  padding:10px 7px;
+  border-bottom:1px solid var(--border);
+  text-align:left;
+}
+
+.package-table th {
+  background:var(--light);
+  color:var(--dark);
+}
+
+.package-table-wrap {overflow-x:auto}
+
+.disclaimer {
+  background:#fff8e5;
+  border:1px solid #f0dfae;
+  border-radius:10px;
+  padding:12px;
+  margin-top:15px;
+  font-size:12px;
+  line-height:1.5;
+  color:#66501c;
+}
+
+@media(max-width:650px) {
+  .logo h1 {font-size:17px}
+  main {padding:12px 3%}
+  .hero {min-height:250px;padding:19px}
+  .hero-content {max-width:80%}
+  .series-grid {grid-template-columns:1fr}
+  .series-card img {height:210px}
+  .product-grid {grid-template-columns:1fr}
+  .product-card {display:grid;grid-template-columns:40% 60%}
+  .product-card img {height:100%;min-height:175px}
+  .product-info {padding:10px}
+  .support {flex-direction:column;align-items:flex-start}
+  .package-table {min-width:440px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">
+    <div class="logo-icon">ϟ</div>
+    <div>
+      <h1>SAIL SOLAR <span style="color:#65ae39">PV</span></h1>
+      <small>Clean Energy. Brighter Future.</small>
+    </div>
+  </div>
+  <div class="header-actions">
+    <button class="icon-btn" onclick="showPage('products')">⌕</button>
+    <button class="menu-btn" onclick="toggleMenu()">☰</button>
+  </div>
+</header>
+
+<main>
+
+<section id="home" class="page active">
+
+  <div class="hero">
+    <div class="hero-content">
+      <h2>Welcome to Sail Solar PV</h2>
+      <p>Powering your future with clean, reliable solar energy.</p>
+      <button class="primary-btn" onclick="showPage('products')">
+        Explore Our Products →
+      </button>
+    </div>
+  </div>
+
+  <div class="section-title">
+    <h2>Our Solar Product Series</h2>
+    <button class="text-btn" onclick="showPage('products')">View All →</button>
+  </div>
+
+  <div class="series-grid">
+
+    <div class="series-card">
+      <img src="https://placehold.co/600x400/eaf7e9/168b3b?text=K+Series" alt="K Series Solar Products">
+      <h3>K Series</h3>
+      <p>Residential & Commercial Batteries</p>
+      <p>Duration: 30 Days</p>
+      <button class="primary-btn" onclick="openSeries('K Series')">View Packages →</button>
+    </div>
+
+    <div class="series-card">
+      <img src="https://placehold.co/600x400/eaf7e9/168b3b?text=PV+Series" alt="PV Series Solar Products">
+      <h3>PV Series</h3>
+      <p>Inverters & All-in-One ESS</p>
+      <p>Duration: 60 Days</p>
+      <button class="primary-btn" onclick="openSeries('PV Series')">View Packages →</button>
+    </div>
+
+    <div class="series-card">
+      <img src="https://placehold.co/600x400/eaf7e9/168b3b?text=T+Series" alt="T Series Solar Products">
+      <h3>T Series</h3>
+      <p>Commercial & Industrial Systems</p>
+      <p>Duration: 90 Days</p>
+      <button class="primary-btn" onclick="openSeries('T Series')">View Packages →</button>
+    </div>
+
+  </div>
+
+  <div class="section-title">
+    <h2>Featured Products</h2>
+    <button class="text-btn" onclick="showPage('products')">View All →</button>
+  </div>
+
+  <div class="product-grid" id="featuredProducts"></div>
+
+  <div class="support">
+    <div>
+      <h2>Need Solar Assistance?</h2>
+      <p>Contact our team for product information, prices and installation support.</p>
+    </div>
+    <button class="primary-btn" onclick="contactUs()">☎ Contact Us</button>
+  </div>
+
+</section>
+
+<section id="products" class="page">
+  <div class="section-title"><h2>Our Products</h2></div>
+
+  <input class="search-box" id="searchInput"
+    placeholder="Search solar products..." oninput="renderProducts()">
+
+  <div class="filter-row">
+    <button class="filter-btn active" onclick="setFilter('All',this)">All</button>
+    <button class="filter-btn" onclick="setFilter('K Series',this)">K Series</button>
+    <button class="filter-btn" onclick="setFilter('PV Series',this)">PV Series</button>
+    <button class="filter-btn" onclick="setFilter('T Series',this)">T Series</button>
+  </div>
+
+  <div class="product-grid" id="allProducts"></div>
+</section>
+
+<section id="cart" class="page">
+  <div class="section-title"><h2>My Shopping Cart</h2></div>
+  <div id="cartItems"></div>
+</section>
+
+<section id="orders" class="page">
+  <div class="section-title"><h2>My Orders</h2></div>
+  <div class="empty">
+    <h2>📦</h2>
+    <p>Your orders will appear here.</p>
+  </div>
+</section>
+
+<section id="profile" class="page">
+  <div class="section-title"><h2>My Account</h2></div>
+  <div class="empty">
+    <h2>👤</h2>
+    <p>Welcome to SAIL SOLAR PV.</p>
+    <p>Registration and login will be connected in the next stage.</p>
+  </div>
+</section>
+
+</main>
+
+<nav class="bottom-nav">
+  <button class="nav-item active" onclick="showPage('home',this)">
+    <span>⌂</span>Home
+  </button>
+  <button class="nav-item" onclick="showPage('products',this)">
+    <span>▣</span>Products
+  </button>
+  <button class="nav-item" onclick="showPage('cart',this)">
+    <span>🛒</span>Cart <b id="cartCount">0</b>
+  </button>
+  <button class="nav-item" onclick="showPage('orders',this)">
+    <span>▤</span>Orders
+  </button>
+  <button class="nav-item" onclick="showPage('profile',this)">
+    <span>♙</span>Profile
+  </button>
+</nav>
+
+<div class="modal" id="productModal">
+  <div class="modal-content">
+    <button class="close-btn" onclick="closeModal()">×</button>
+    <div id="modalDetails"></div>
+  </div>
+</div>
+
+<script>
+
+// SERIES PACKAGE DATA
+// These are arithmetic examples, not guaranteed earnings.
+// Do not advertise payouts unless verified business revenue supports them.
+
+const seriesData = {
+  "K Series": {
+    duration:30,
+    image:"https://placehold.co/600x400/eaf7e9/168b3b?text=K+Series",
+    packages:[1000,2000,3000,5000,7000,10000,15000,20000,30000,40000,50000,60000,75000,100000]
+  },
+  "PV Series": {
+    duration:60,
+    image:"https://placehold.co/600x400/eaf7e9/168b3b?text=PV+Series",
+    packages:[100000,150000,200000,250000,300000,400000,500000,600000]
+  },
+  "T Series": {
+    duration:90,
+    image:"https://placehold.co/600x400/eaf7e9/168b3b?text=T+Series",
+    packages:[700000,1000000,1500000,2000000,2500000,3000000,4000000,5000000]
+  }
+};
+
+// Illustrative 7.5% arithmetic only.
+// This is not a verified or guaranteed payout rate.
+const illustrativeDailyRate = 0.075;
+
+function money(amount) {
+  return "UGX " + Number(amount).toLocaleString("en-UG");
+}
+
+function openSeries(series) {
+  const data = seriesData[series];
+  if (!data) return;
+
+  const rows = data.packages.map(amount => {
+    const daily = amount * illustrativeDailyRate;
+    const total = daily * data.duration;
+
+    return `
+      <tr>
+        <td>${money(amount)}</td>
+        <td>${money(daily)}</td>
+        <td>${money(total)}</td>
+      </tr>
+    `;
+  }).join("");
+
+  document.getElementById("modalDetails").innerHTML = `
+    <img src="${data.image}" alt="${series}">
+    <h2 style="color:var(--dark)">${series}</h2>
+    <p style="margin-top:7px">Duration: <b>${data.duration} days</b></p>
+    <div class="package-table-wrap">
+      <table class="package-table">
+        <thead>
+          <tr>
+            <th>Package</th>
+            <th>Daily example</th>
+            <th>Total example</th>
+          </tr>
+        </thead>
+        <tbody>${rows}</tbody>
+      </table>
+    </div>
+    <div class="disclaimer">
+      Illustrative calculations using 7.5% per day only. These are not
+      guaranteed earnings or a promise of payment. Actual payouts must
+      be based on verified, sustainable business revenue.
+    </div>
+  `;
+
+  document.getElementById("productModal").classList.add("show");
+}
+
+// PRODUCT CATALOG
+// Products grouped into K, PV, and T series as requested.
+
+const products = [
+  // K SERIES (Residential / Smaller Batteries)
+  {
+    id:1,
+    name:"51.2V 392Ah 20kWh LiFePO4 Roller Type Battery",
+    series:"K Series",
+    description:"Energy for Home. 20.07kWh rated energy with touchscreen display and caster wheels for home solar energy storage.",
+    price:"Contact for price",
+    image:"https://placehold.co/600x600/eaf7e9/168b3b?text=20kWh+LiFePO4+Battery"
+  },
+  {
+    id:2,
+    name:"45.6V 100Ah Sodium Ion Battery (SAS45100NA)",
+    series:"K Series",
+    description:"Wall-mounted / Roller-type Sodium-ion energy storage battery. High safety & low temperature resistant.",
+    price:"Contact for price",
+    image:"https://placehold.co/600x600/eaf7e9/168b3b?text=Sodium+Ion+Battery"
+  },
+  {
+    id:3,
+    name:"7.7kWh Sodium-ion Energy Storage Battery",
+    series:"K Series",
+    description:"Sleek, modular sodium-ion battery designed for residential energy storage with high safety standards.",
+    price:"Contact for price",
+    image:"https://placehold.co/600x600/eaf7e9/168b3b?text=7.7kWh+Sodium-ion"
+  },
+  {
+    id:4,
+    name:"32.15kWh LiFePO4 Battery",
+    series:"K Series",
+    description:"High-capacity home energy storage featuring a 3.5-inch touch panel, battery management system, and CAN/RS485.",
+    price:"Contact for price",
+    image:"https://placehold.co/600x600/eaf7e9/168b3b?text=32.15kWh+LiFePO4"
+  },
+
+  // PV SERIES (Inverters / All-in-One ESS)
+  {
+    id:5,
+    name:"15kW Split Phase Hybrid Inverter (SSE-HL Series)",
+    series:"PV Series",
+    description:"120/240V Split-phase output for whole home backup. Features an LCD interface for easy monitoring and control.",
+    price:"Contact for price",
+    image:"https://placehold.co/600x600/eaf7e9/168b3b?text=15kW+Hybrid+Inverter"
+  },
+  {
+    id:6,
+    name:"100KW-210KW 418KWh All-in-One Liquid Cooled ESS Cabinet",
+    series:"PV Series",
+    description:"SAIL SOLAR integrated energy storage system cabinet. 16Y experience, CE, IEC, and ISO certified.",
+    price:"Contact for price",
+    image:"https://placehold.co/600x600/eaf7e9/168b3b?text=418KWh+Liquid+Cooled+ESS"
+  },
+  {
+    id:7,
+    name:"51.2V 628Ah 32KWh Roller-type Energy Storage Battery",
+    series:"PV Series",
+    description:"Heavy-duty roller-type battery system designed for larger PV installations and robust power needs.",
+    price:"Contact for price",
+    image:"https://placehold.co/600x600/eaf7e9/168b3b?text=32KWh+Roller+Battery"
+  },
+
+  // T SERIES (Commercial & Industrial / Containers)
+  {
+    id:8,
+    name:"1MW Hybrid Energy Storage System (1MWh / 2MWh)",
+    series:"T Series",
+    description:"Commercial use solar energy storage system. Clean energy, reliable & safe, higher efficiency for large scale operations.",
+    price:"Contact for price",
+    image:"https://placehold.co/600x600/eaf7e9/168b3b?text=1MW+Hybrid+Storage"
+  },
+  {
+    id:9,
+    name:"Customized 15'ft Container 150kw ESS 723kwh BESS",
+    series:"T Series",
+    description:"Battery Energy Storage System housed in a customized container. Ideal for industrial scale power management.",
+    price:"Contact for price",
+    image:"https://placehold.co/600x600/eaf7e9/168b3b?text=150kW+Container+BESS"
+  }
+];
+
+let currentFilter = "All";
+let cart = [];
+
+function productCard(p) {
+  return `
+    <div class="product-card">
+      <img src="${p.image}" alt="${p.name}">
+      <div class="product-info">
+        <h3>${p.name}</h3>
+        <p>${p.description}</p>
+        <div class="price">${p.price}</div>
+        <div class="product-actions">
+          <button class="primary-btn" onclick="viewProduct(${p.id})">View Detail</button>
+          <button class="secondary-btn" onclick="addToCart(${p.id})">+ Cart</button>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function renderFeatured() {
+  document.getElementById("featuredProducts").innerHTML =
+    products.slice(0,4).map(productCard).join("");
+}
+
+function renderProducts() {
+  const search = document.getElementById("searchInput").value.toLowerCase();
+
+  const filtered = products.filter(p => {
+    const matchesSeries = currentFilter === "All" || p.series === currentFilter;
+    const matchesSearch =
+      p.name.toLowerCase().includes(search) ||
+      p.description.toLowerCase().includes(search);
+
+    return matchesSeries && matchesSearch;
+  });
+
+  document.getElementById("allProducts").innerHTML =
+    filtered.length
+      ? filtered.map(productCard).join("")
+      : `<div class="empty">No products found.</div>`;
+}
+
+function setFilter(series,button) {
+  currentFilter = series;
+
+  document.querySelectorAll(".filter-btn").forEach(btn =>
+    btn.classList.remove("active")
+  );
+
+  button.classList.add("active");
+  renderProducts();
+}
+
+function filterSeries(series) {
+  currentFilter = series;
+  showPage("products");
+
+  document.querySelectorAll(".filter-btn").forEach(btn => {
+    btn.classList.toggle("active",btn.textContent.trim() === series);
+  });
+
+  renderProducts();
+}
+
+function viewProduct(id) {
+  const p = products.find(item => item.id === id);
+  if (!p) return;
+
+  document.getElementById("modalDetails").innerHTML = `
+    <img src="${p.image}" alt="${p.name}">
+    <h2 style="color:var(--dark);margin-bottom:10px">${p.name}</h2>
+    <p>${p.description}</p>
+    <p><b>Series:</b> ${p.series}</p>
+    <p class="price" style="margin-top:12px">${p.price}</p>
+    <button class="primary-btn" style="width:100%;margin-top:12px"
+      onclick="addToCart(${p.id});closeModal()">
+      Add to Cart
+    </button>
+  `;
+
+  document.getElementById("productModal").classList.add("show");
+}
+
+function closeModal() {
+  document.getElementById("productModal").classList.remove("show");
+}
+
+function addToCart(id) {
+  const p = products.find(item => item.id === id);
+  if (!p) return;
+
+  const existing = cart.find(item => item.id === id);
+
+  if (existing) existing.quantity++;
+  else cart.push({...p,quantity:1});
+
+  updateCart();
+  alert(p.name + " added to your cart.");
+}
+
+function updateCart() {
+  const count = cart.reduce((sum,item) => sum + item.quantity,0);
+  document.getElementById("cartCount").textContent = count;
+
+  const container = document.getElementById("cartItems");
+
+  if (!cart.length) {
+    container.innerHTML = `<div class="empty">Your cart is empty.</div>`;
+    return;
+  }
+
+  container.innerHTML = cart.map(item => `
+    <div class="product-card" style="padding:15px;margin-bottom:12px">
+      <h3>${item.name}</h3>
+      <p>${item.series}</p>
+      <p>Quantity: ${item.quantity}</p>
+      <button class="secondary-btn" onclick="removeFromCart(${item.id})">
+        Remove
+      </button>
+    </div>
+  `).join("") + `
+    <button class="primary-btn" style="width:100%" onclick="contactUs()">
+      Enquire About Cart
+    </button>
+  `;
+}
+
+function removeFromCart(id) {
+  cart = cart.filter(item => item.id !== id);
+  updateCart();
+}
+
+function showPage(page,button) {
+  document.querySelectorAll(".page").forEach(section =>
+    section.classList.remove("active")
+  );
+
+  document.getElementById(page).classList.add("active");
+
+  document.querySelectorAll(".nav-item").forEach(item =>
+    item.classList.remove("active")
+  );
+
+  if (button) button.classList.add("active");
+
+  if (page === "products") renderProducts();
+  if (page === "cart") updateCart();
+
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function toggleMenu() {
+  const choice = prompt(
+    "SAIL SOLAR PV MENU\n\n1. Home\n2. Products\n3. Cart\n4. Orders\n5. Profile\n\nEnter number:"
+  );
+
+  const pages = {
+    "1":"home",
+    "2":"products",
+    "3":"cart",
+    "4":"orders",
+    "5":"profile"
+  };
+
+  if (pages[choice]) showPage(pages[choice]);
+}
+
+function contactUs() {
+  // Enter your official WhatsApp number with country code.
+  // Example format: 2567XXXXXXXX
+  const whatsappNumber = "";
+
+  if (!whatsappNumber) {
+    alert("Please add your official Sail Solar WhatsApp number in the code.");
+    return;
+  }
+
+  const message = encodeURIComponent(
+    "Hello SAIL SOLAR PV, I would like to enquire about your solar products."
+  );
+
+  window.open(
+    "https://wa.me/" + whatsappNumber + "?text=" + message,
+    "_blank"
+  );
+}
+
+// INITIALIZE
+renderFeatured();
+renderProducts();
+updateCart();
+
+</script>
+</body>
+        </html>
