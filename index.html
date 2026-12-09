@@ -240,82 +240,148 @@ const products = [
  {id:19,name:"SAIL SOLAR T-Series T5 Growatt Hybrid Inverter Package",category:"T-Series",price:3000000,days:90,daily:285000,total:25650000,rate:"9.5% daily — projection only",popular:true,image:tSeriesImage},
  {id:20,name:"SAIL SOLAR T-Series T6 Growatt Hybrid Inverter Package",category:"T-Series",price:5000000,days:90,daily:475000,total:42750000,rate:"9.5% daily — projection only",popular:true,image:tSeriesImage}
 ];
-function money(n){return Number(n).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})}
-function renderProducts(category="All"){
- const list=document.getElementById("productList");
- const filtered=products.filter(p=>category==="All"||p.category===category);
- if(!filtered.length){list.innerHTML='<div class="empty"><div style="font-size:35px">☀</div><h3>No products available</h3><p>Products in this series will appear here.</p></div>';return}
- list.innerHTML=filtered.map(p=>`
- <article class="product-card">
-   <div class="product-image-wrap"><img class="product-image" src="${p.image || inverterImage}" alt="${p.name}"></div>
-   <div class="product-content">
-    ${p.popular?'<span class="rate-pill">Popular</span>':''}
-    <h3 class="product-name">${p.name}</h3>
-    <span class="rate-pill">${p.rate} return</span>
-    <div class="product-meta"><span>Price</span><strong>UGX ${money(p.price)}</strong></div>
-    <div class="product-meta"><span>Duration</span><strong>${p.days} Days</strong></div>
-    <div class="income-boxes">
-      <div class="income-box"><div class="heading">${p.category==="T-Series"?"DAILY PROJECTION":"DAILY INCOME"}</div><div class="amount">UGX ${money(p.daily)}</div></div>
-      <div class="income-box"><div class="heading">${p.category==="T-Series"?"90-DAY PROJECTION":"TOTAL INCOME"}</div><div class="amount">UGX ${money(p.total)}</div></div>
-    </div>
-    <button class="buy-btn" onclick="selectProduct(${p.id})">View Detail</button>
-   </div>
- </article>`).join("");
+
+function money(n) {
+  return Number(n).toLocaleString("en-US", {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2
+  });
 }
-function filterSeries(category,button){
- showPage("products");
- document.querySelectorAll(".tab").forEach(t=>t.classList.remove("active"));
- if(button)button.classList.add("active");
- else document.querySelectorAll(".tab").forEach(t=>{if(t.textContent===category)t.classList.add("active")});
- renderProducts(category);
+
+function renderProducts(category = "All") {
+  const list = document.getElementById("productList");
+  if (!list) return;
+
+  const filtered = products.filter(
+    p => category === "All" || p.category === category
+  );
+
+  if (!filtered.length) {
+    list.innerHTML = '<div class="empty"><div style="font-size:35px">☀</div><h3>No products available</h3><p>Products in this series will appear here.</p></div>';
+    return;
+  }
+
+  list.innerHTML = filtered.map(p => `
+    <article class="product-card">
+      <div class="product-image-wrap">
+        <img class="product-image" src="${p.image || inverterImage}" alt="${p.name}">
+      </div>
+      <div class="product-content">
+        ${p.popular ? '<span class="rate-pill">Popular</span>' : ''}
+        <h3 class="product-name">${p.name}</h3>
+        <span class="rate-pill">${p.rate} return</span>
+        <div class="product-meta"><span>Price</span><strong>UGX ${money(p.price)}</strong></div>
+        <div class="product-meta"><span>Duration</span><strong>${p.days} Days</strong></div>
+        <div class="income-boxes">
+          <div class="income-box">
+            <div class="heading">${p.category === "T-Series" ? "DAILY PROJECTION" : "DAILY INCOME"}</div>
+            <div class="amount">UGX ${money(p.daily)}</div>
+          </div>
+          <div class="income-box">
+            <div class="heading">${p.category === "T-Series" ? "90-DAY PROJECTION" : "TOTAL INCOME"}</div>
+            <div class="amount">UGX ${money(p.total)}</div>
+          </div>
+        </div>
+        <button class="buy-btn" onclick="selectProduct(${p.id})">View Detail</button>
+      </div>
+    </article>
+  `).join("");
 }
-function showPage(page,navButton){
- document.querySelectorAll(".page").forEach(s=>s.classList.remove("active"));
- document.getElementById(page).classList.add("active");
- document.querySelectorAll(".nav-item").forEach(n=>n.classList.remove("active"));
- if(navButton)navButton.classList.add("active");
- else {const pages=["home","products","deposit","withdraw","profile"];const i=pages.indexOf(page);document.querySelectorAll(".nav-item")[i]?.classList.add("active")}
- window.scrollTo(0,0);
+
+function filterSeries(category, button) {
+  showPage("products");
+  document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+
+  if (button) {
+    button.classList.add("active");
+  } else {
+    document.querySelectorAll(".tab").forEach(t => {
+      if (t.textContent.trim() === category) t.classList.add("active");
+    });
+  }
+
+  renderProducts(category);
 }
-function selectProduct(id){
- const p=products.find(x=>x.id===id);
- alert("Product: "+p.name+"\nPrice: UGX "+money(p.price)+"\nDuration: "+p.days+" Days\nDaily income: UGX "+money(p.daily)+"\nTotal income: UGX "+money(p.total)+"\n\nConnect your product details and purchase backend before accepting payments.");
+
+function showPage(page, navButton) {
+  document.querySelectorAll(".page").forEach(s => s.classList.remove("active"));
+
+  const target = document.getElementById(page);
+  if (!target) return;
+
+  target.classList.add("active");
+  document.querySelectorAll(".nav-item").forEach(n => n.classList.remove("active"));
+
+  if (navButton) {
+    navButton.classList.add("active");
+  } else {
+    const pages = ["home", "products", "deposit", "withdraw", "profile"];
+    const i = pages.indexOf(page);
+    document.querySelectorAll(".nav-item")[i]?.classList.add("active");
+  }
+
+  window.scrollTo(0, 0);
 }
-function submitDeposit(){
- const amount=Number(document.getElementById("depositAmount").value);
- const method=document.getElementById("depositMethod").value;
- if(!amount||amount<=0||!method){alert("Enter a valid amount and select a payment method.");return}
- alert("Deposit form is ready. Connect this action to your deposit request backend before accepting payments.");
+
+function selectProduct(id) {
+  const p = products.find(x => x.id === id);
+  if (!p) return;
+
+  alert(
+    "Product: " + p.name +
+    "\nPrice: UGX " + money(p.price) +
+    "\nDuration: " + p.days + " Days" +
+    "\nDaily projection: UGX " + money(p.daily) +
+    "\nTotal projection: UGX " + money(p.total)
+  );
 }
-function submitWithdrawal(){
- const amount=Number(document.getElementById("withdrawAmount").value);
- const method=document.getElementById("withdrawMethod").value;
- const number=document.getElementById("withdrawNumber").value.trim();
- if(!amount||amount<=0||!method||!number){alert("Complete all withdrawal details.");return}
- alert("Withdrawal form is ready. Connect this action to your withdrawal request backend before processing payments.");
+
+function submitDeposit() {
+  const amount = Number(document.getElementById("depositAmount").value);
+  const method = document.getElementById("depositMethod").value;
+
+  if (!amount || amount <= 0 || !method) {
+    alert("Enter a valid amount and select a payment method.");
+    return;
+  }
+
+  alert("Deposit form is ready. Payment processing must be connected before accepting deposits.");
 }
+
+function submitWithdrawal() {
+  const amount = Number(document.getElementById("withdrawAmount").value);
+  const method = document.getElementById("withdrawMethod").value;
+  const number = document.getElementById("withdrawNumber").value.trim();
+
+  if (!amount || amount <= 0 || !method || !number) {
+    alert("Complete all withdrawal details.");
+    return;
+  }
+
+  alert("Withdrawal form is ready. Connect secure payment processing before processing withdrawals.");
+}
+
 renderProducts();
 
-<script>
 let currentSlide = 0;
 
 function changeSolarSlide() {
-  const slides = document.querySelectorAll('.solar-slider .slide');
-  const dots = document.querySelectorAll('.solar-slider .dot');
+  const slides = document.querySelectorAll(".solar-slider .slide");
+  const dots = document.querySelectorAll(".solar-slider .dot");
 
   if (slides.length < 2) return;
 
-  slides[currentSlide].classList.remove('active');
-  dots[currentSlide].classList.remove('active');
+  slides[currentSlide].classList.remove("active");
+  if (dots[currentSlide]) dots[currentSlide].classList.remove("active");
 
   currentSlide = (currentSlide + 1) % slides.length;
 
-  slides[currentSlide].classList.add('active');
-  dots[currentSlide].classList.add('active');
+  slides[currentSlide].classList.add("active");
+  if (dots[currentSlide]) dots[currentSlide].classList.add("active");
 }
 
 setInterval(changeSolarSlide, 4000);
+
 </script>
 </body>
 </html>
-
